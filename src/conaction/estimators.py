@@ -908,7 +908,7 @@ def taylor_correlation(X: np.ndarray) -> np.float64:
     0.9486832980505138
     """
     d = X.shape[1]
-    result = np.corrcoef(X)
+    result = np.corrcoef(X, rowvar=False)
     result = np.linalg.eigvals(result)
     result = np.std(result)
     result = result / np.sqrt(d)
