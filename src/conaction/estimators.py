@@ -1014,6 +1014,7 @@ def weak_inner_correlation():
     .. https://arxiv.org/pdf/1904.09542.pdf
     """
     raise NotImplementedError
+    raise NotImplementedError
 
 
 def partial_agnesian(X: np.ndarray, t=None, k=0):
@@ -1041,12 +1042,12 @@ def partial_agnesian(X: np.ndarray, t=None, k=0):
     --------
     >>> import numpy as np
     >>> data = np.arange(5*3).reshape(5,3)
-    >>> partial_agnesian(X,k=1)
+    >>> partial_agnesian(data, k=1)
     array([27, 27, 27, 27])
-    >>> partial_agnesian(X, k=2)
+    >>> partial_agnesian(data, k=2)
     array([0, 0, 0])
     >>> t = np.linspace(0, 10, 5)
-    >>> partial_agnesian(X, k=1, t=t)
+    >>> partial_agnesian(data, k=1, t=t)
     array([1.728, 1.728, 1.728, 1.728])
     """
 
