@@ -26,7 +26,7 @@ def reach_rank(g:nx.DiGraph) -> typing.Dict[int,int]:
         : dict[int,int]
         Reach rank for each node. 
     '''
-    return {node:len(nx.descendents(g, node)) for node in g}
+    return {node: len(nx.descendants(g, node)) for node in g}
 
 def reach_percentiles(g:nx.DiGraph) -> typing.Dict[int,float]:
     '''Compute reach percentiles from a digraph.
@@ -42,7 +42,9 @@ def reach_percentiles(g:nx.DiGraph) -> typing.Dict[int,float]:
     '''
     ranks = reach_rank(g)
     total = sum(ranks.values())
-    return {node:count / total for node, total in ranks.items()}
+    if total == 0:
+        return {node: 0.0 for node in ranks}
+    return {node: count / total for node, count in ranks.items()}
 
 def product_rank(X, monotone=False):
     '''Assign product order rank to each point.
@@ -87,7 +89,7 @@ def product_percentiles(X:np.array) -> np.array:
 
 def independence_gap(x:np.array) -> np.array:
     marginal_ranks = rankdata(x, axis=0, method='dense')
-    marginal_percentiles = marginal_ranks / np.max(marginal_ranks, axi=0)
+    marginal_percentiles = marginal_ranks / np.max(marginal_ranks, axis=0)
     prod_marg_percentiles = np.prod(marginal_percentiles, axis=1)
     joint_percentiles = product_percentiles(x)
     return joint_percentiles - prod_marg_percentiles
