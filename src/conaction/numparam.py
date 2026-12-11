@@ -89,10 +89,10 @@ def nightingale_deviation(f, I, p=2, *args, **kwargs):
     lower = np.array(I)[:, 0]
     upper = np.array(I)[:, 1]
     scale = np.prod(upper - lower)
+    mu = mean(f, I, *args, **kwargs)
 
     def integrand(*intargs):
-        # Is computing the mean 'here' a slow-down?
-        return np.power(np.abs(f(*intargs) - mean(f, I, *args, **kwargs)), p)
+        return np.power(np.abs(f(*intargs) - mu), p)
 
     result = integrate.nquad(integrand, I, *args, **kwargs)
     result = result[0]
@@ -217,12 +217,10 @@ def covariance(F, I, *args, **kwargs):
     lower = np.array(I)[:, 0]
     upper = np.array(I)[:, 1]
     scale = np.prod(upper - lower)
+    means = [mean(f, I, *args, **kwargs) for f in F]
 
     def integrand(*intargs):
-        p = Pool()
-        # Is computing the mean 'here' a slow-down?
-        poolf = lambda f: f(*intargs) - mean(f, I, *args, **kwargs)
-        return np.prod(p.map(poolf, F))
+        return np.prod([f(*intargs) - mu for f, mu in zip(F, means)])
 
     result = integrate.nquad(integrand, I, *args, **kwargs)
     result = result[0]
