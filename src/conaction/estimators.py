@@ -240,7 +240,9 @@ def grade_entropy(X, normalize=True):
     >>> grade_entropy(data)
     1.0
     """
+    X = np.asarray(X)
     D = nx.DiGraph()
+    D.add_nodes_from(range(len(X)))
     for i, xi in enumerate(X):
         for j, xj in enumerate(X):
             if np.all(xi < xj):
@@ -266,14 +268,14 @@ def grade_entropy(X, normalize=True):
                 grades[current_grade].append(node)
 
     total = len(D.nodes())
+    if total <= 1:
+        return 0.0
     grade_dist = [len(j) / total for i, j in grades.items()]
     grade_dist = np.array(grade_dist)
     result = -np.sum(grade_dist * np.log2(grade_dist))
     if normalize:
         result /= np.log2(total)
-        return result
-    else:
-        return result
+    return result
 
 
 def pseudograde_entropy(X: np.ndarray, n_jobs=1) -> np.float64:
