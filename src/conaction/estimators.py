@@ -880,7 +880,7 @@ def taylor_correlation(X: np.ndarray) -> np.float64:
 
         \\frac{1}{\\sqrt{d}} \\sqrt{\\frac{1}{d-1} \\sum_{i}^{d} ( \\lambda_i -  \\bar{\\lambda})^2 }
 
-    where :math:`d` is the number of variables, :math:`\lambda_1, \cdots, \lambda_d` are the eigenvalues of
+    where :math:`d` is the number of variables, :math:`\\lambda_1, \\cdots, \\lambda_d` are the eigenvalues of
     the correlation matrix for a given set of variables, and :math:`\\bar{\\lambda}` is the mean of those eigenvalues.
 
     Parameters
