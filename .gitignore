@@ -1,3 +1,8 @@
 /dist/*
 /docs/build/*
 /venv/*
+
+# uv virtual environment
+.venv/
+__pycache__/
+*.py[cod]

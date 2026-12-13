@@ -19,12 +19,15 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
+          enable-cache: true
 
       - name: Install
-        run: uv pip install --system -e . pytest
+        run: |
+          uv venv
+          uv pip install -e . pytest
 
       - name: Compile
-        run: python -m compileall -q src
+        run: .venv/bin/python -m compileall -q src
 
       - name: Smoke tests
-        run: python -m pytest -q
+        run: .venv/bin/python -m pytest -q
